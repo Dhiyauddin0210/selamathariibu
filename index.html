@@ -483,17 +483,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const isDark = currentMode === "dark";
   Swal.fire({
-    title: "Putar musik di latar?",
-    icon: "question",
-    showCancelButton: true,
-    confirmButtonColor: CONFIG.colors.accent,
-    cancelButtonColor: "#888",
-    confirmButtonText: "Ya!",
-    cancelButtonText: "Tidak",
-    background: isDark ? "#3b0764" : "#ffffff",
+    html: `
+      <div style="padding: 8px 4px 4px;">
+        <div style="font-size: 44px; color: #db2777; animation: pulseHeart 1.6s ease-in-out infinite;">♥</div>
+        <p style="font-family: 'Dancing Script', cursive; font-size: 34px; color: #db2777; margin-top: 6px; line-height: 1.1;">Untuk Bunda</p>
+        <p style="font-size: 14px; opacity: 0.75; margin-top: 8px;">klik untuk mulai.</p>
+      </div>
+      <style>
+        @keyframes pulseHeart { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+      </style>`,
+    showConfirmButton: true,
+    confirmButtonText: "Buka",
+    confirmButtonColor: "#db2777",
+    allowOutsideClick: false,
+    width: 340,
+    padding: "1.6em 1.2em",
+    background: isDark ? "#3b0764" : "#fff7fb",
     color: isDark ? "#fdf2f8" : "#831843",
-  }).then(result => {
-    if (result.isConfirmed && audio && CONFIG.music) audio.play().catch(() => {});
+    showClass: { popup: "swal2-show" },
+  }).then(() => {
     buildTimeline();
   });
 });
